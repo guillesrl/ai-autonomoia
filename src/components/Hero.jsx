@@ -2,7 +2,7 @@ import React from 'react';
 
 export function Hero() {
   return (
-    <section className="hero-section" style={{
+    <section id="inicio" className="hero-section" style={{
       position: 'relative',
       overflow: 'hidden',
       background: '#080F1C',
@@ -38,14 +38,14 @@ export function Hero() {
               fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.035em',
               color: 'white', marginBottom: 20,
             }}>
-              Atiende a Más Clientes{' '}
+              Atiende más clientes{' '}
               <span style={{
                 background: 'linear-gradient(120deg, #64A6E3 0%, #8FBFEC 50%, #B8D1E7 100%)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
                 color: 'transparent',
                 fontWeight: 800,
-              }}>Sin Alargar tu Jornada</span>
+              }}>sin trabajar más horas</span>
             </h1>
             <p className="hero-sub" style={{
               color: 'rgba(255,255,255,0.65)',

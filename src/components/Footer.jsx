@@ -38,7 +38,16 @@ export function Footer() {
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
         <div className="footer-grid" style={{ marginBottom: 40 }}>
           <div style={{ maxWidth: 320 }}>
-            <Logo />
+            <a
+              href="#inicio"
+              aria-label="Autonomo IA, subir al inicio de la página"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--fg-secondary)', textDecoration: 'none' }}
+            >
+              <Logo />
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
             <p style={{ fontSize: 14, color: 'var(--fg-secondary)', lineHeight: 1.6, marginTop: 12 }}>
               Automatizaciones IA a medida para pequeñas y medianas empresas.
               Diseño, despliegue y soporte continuo.
