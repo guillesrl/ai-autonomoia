@@ -91,6 +91,7 @@ section { padding-inline: 20px; }
 [data-grid-2] { grid-template-columns: 1fr !important; }
 nav { padding: 12px 20px !important; }
 nav a[href="#como-funciona"] { display: none; }
+.nav-blog-link { display: none; }
 
 @media (min-width: 640px) {
   :root { --container-pad: 28px; --space-20: 72px; --space-24: 80px; }
@@ -101,10 +102,11 @@ nav a[href="#como-funciona"] { display: none; }
   section { padding-inline: 28px; }
   nav { padding: 14px 28px !important; }
   nav a[href="#como-funciona"] { display: inline !important; }
+  .nav-blog-link { display: inline !important; }
 }
 
 @media (min-width: 960px) {
-  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1.5fr repeat(3, 1fr); }
   .footer-links-row { display: contents; }
 
   :root { --container-pad: 32px; --space-20: 80px; --space-24: 96px; }

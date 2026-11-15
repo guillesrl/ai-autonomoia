@@ -75,6 +75,15 @@ export function Footer() {
 
               </div>
             </div>
+            <div>
+              <div style={{
+                fontSize: 12, fontWeight: 600, letterSpacing: '0.12em',
+                textTransform: 'uppercase', color: 'var(--fg-tertiary)', marginBottom: 16,
+              }}>Recursos</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <a href="https://blog.guillers.es" style={footerLink}>Tips para automatizar tu negocio →</a>
+              </div>
+            </div>
           </div>
         </div>
         <div style={{

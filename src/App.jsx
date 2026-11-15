@@ -32,6 +32,13 @@ function Navbar() {
         <a href="#como-funciona" style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', transition: 'color 150ms' }}
           onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
           onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}>Cómo funciona</a>
+        <a
+          href="https://blog.guillers.es"
+          className="nav-blog-link"
+          style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', transition: 'color 150ms', whiteSpace: 'nowrap' }}
+          onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
+          onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}
+        >Tips de IA</a>
         <a href="#contacto" style={{
           background: 'var(--action-primary)', color: 'var(--action-primary-text)',
           fontSize: 14, fontWeight: 600, padding: '9px 18px', borderRadius: 8,
