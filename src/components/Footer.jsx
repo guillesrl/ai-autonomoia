@@ -29,7 +29,7 @@ export function Logo({ inverted }) {
 
 export function Footer() {
   return (
-    <footer style={{
+    <footer data-audience-section="pie" style={{
       background: 'var(--bg-page)',
       borderTop: '1px solid var(--border-default)',
       paddingBlock: 56,
@@ -39,7 +39,7 @@ export function Footer() {
         <div className="footer-grid" style={{ marginBottom: 40 }}>
           <div style={{ maxWidth: 320 }}>
             <a
-              href="#inicio"
+              href="#inicio" data-audience-click="pie-inicio"
               aria-label="Autonomo IA, subir al inicio de la página"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--fg-secondary)', textDecoration: 'none' }}
             >
@@ -60,8 +60,8 @@ export function Footer() {
                 textTransform: 'uppercase', color: 'var(--fg-tertiary)', marginBottom: 16,
               }}>Contacto</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <a href="tel:+376615808" style={footerLink}>+376 615 808</a>
-                <a href="mailto:guillesrl@gmail.com" style={footerLink}>guillesrl@gmail.com</a>
+                <a data-audience-click="pie-telefono" href="tel:+376615808" style={footerLink}>+376 615 808</a>
+                <a data-audience-click="pie-correo" href="mailto:guillesrl@gmail.com" style={footerLink}>guillesrl@gmail.com</a>
               </div>
             </div>
             <div>
@@ -70,8 +70,8 @@ export function Footer() {
                 textTransform: 'uppercase', color: 'var(--fg-tertiary)', marginBottom: 16,
               }}>Legal</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <a href="/aviso-legal" style={footerLink}>Aviso legal</a>
-                <a href="/privacidad" style={footerLink}>Privacidad</a>
+                <a data-audience-click="aviso-legal" href="/aviso-legal" style={footerLink}>Aviso legal</a>
+                <a data-audience-click="privacidad" href="/privacidad" style={footerLink}>Privacidad</a>
 
               </div>
             </div>
@@ -81,7 +81,7 @@ export function Footer() {
                 textTransform: 'uppercase', color: 'var(--fg-tertiary)', marginBottom: 16,
               }}>Recursos</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <a href="https://blog.guillers.es" style={footerLink}>Tips para automatizar tu negocio →</a>
+                <a data-audience-click="pie-blog" href="https://blog.guillers.es" style={footerLink}>Tips para automatizar tu negocio →</a>
               </div>
             </div>
           </div>
@@ -92,7 +92,7 @@ export function Footer() {
           display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12,
         }}>
           <div>© 2026 Autonomo IA. Todos los derechos reservados.</div>
-          <div>Hecho con ❤ en Andorra por <a href="https://portfolio.guillers.es/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>Guillers</a></div>
+          <div>Hecho con ❤ en Andorra por <a data-audience-click="pie-portfolio" href="https://portfolio.guillers.es/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>Guillers</a></div>
         </div>
       </div>
     </footer>

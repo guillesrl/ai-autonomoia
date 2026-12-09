@@ -1,4 +1,5 @@
 import React from 'react';
+import { AudienceNotice } from './AudienceNotice.jsx';
 import { Hero } from './components/Hero.jsx';
 import { Features, HowItWorks } from './components/Features.jsx';
 import { Stats } from './components/Stats.jsx';
@@ -29,17 +30,17 @@ function Navbar() {
     }}>
       <Logo inverted={!scrolled} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
-        <a href="#como-funciona" style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', transition: 'color 150ms' }}
+        <a data-audience-click="nav-como" href="#como-funciona" style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', transition: 'color 150ms' }}
           onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
           onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}>Cómo funciona</a>
         <a
-          href="https://blog.guillers.es"
+          href="https://blog.guillers.es" data-audience-click="nav-blog"
           className="nav-blog-link"
           style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', transition: 'color 150ms', whiteSpace: 'nowrap' }}
           onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
           onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}
         >Tips de IA</a>
-        <a href="#contacto" style={{
+        <a data-audience-click="nav-auditoria" href="#contacto" style={{
           background: 'var(--action-primary)', color: 'var(--action-primary-text)',
           fontSize: 14, fontWeight: 600, padding: '9px 18px', borderRadius: 8,
           textDecoration: 'none', transition: 'all var(--duration-base) var(--ease-out)',
@@ -58,7 +59,7 @@ function WhatsAppButton() {
   const [hovered, setHovered] = React.useState(false);
   return (
     <a
-      href="https://wa.me/376615808"
+      href="https://wa.me/376615808" data-audience-click="whatsapp"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
@@ -66,7 +67,7 @@ function WhatsAppButton() {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        position: 'fixed', bottom: 96, right: 28, zIndex: 200,
+        position: 'fixed', bottom: 'var(--audience-whatsapp-bottom, 96px)', right: 28, zIndex: 200,
         display: 'flex', alignItems: 'center', gap: hovered ? 10 : 0,
         background: '#25D366',
         color: 'white',
@@ -108,6 +109,7 @@ export default function App() {
       <ContactForm />
       <Footer />
       <WhatsAppButton />
+      <AudienceNotice />
     </>
   );
 }

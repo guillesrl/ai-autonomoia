@@ -49,7 +49,7 @@ export function ContactForm() {
   };
 
   return (
-    <section id="contacto" style={{
+    <section id="contacto" data-audience-section="contacto" style={{
       paddingBlock: 'var(--space-24)',
       paddingInline: 'var(--container-pad)',
       background: 'var(--bg-elevated)',
@@ -151,10 +151,10 @@ export function ContactForm() {
                   style={{ width: 16, height: 16, marginTop: 2, accentColor: 'var(--color-blue-600)', flexShrink: 0 }}
                 />
                 <span>
-                  He leído la <a href="/privacidad" style={{ color: 'var(--fg-accent)', fontWeight: 600 }}>política de privacidad</a> y la información sobre el tratamiento de mi solicitud.
+                  He leído la <a data-audience-click="privacidad" href="/privacidad" style={{ color: 'var(--fg-accent)', fontWeight: 600 }}>política de privacidad</a> y la información sobre el tratamiento de mi solicitud.
                 </span>
               </label>
-              <button type="submit" disabled={loading}
+              <button data-audience-click="enviar-formulario" type="submit" disabled={loading}
                 style={{
                   width: '100%', background: 'var(--action-primary)', color: 'var(--action-primary-text)',
                   fontSize: 15, fontWeight: 600, padding: '15px', borderRadius: 10, border: 'none',

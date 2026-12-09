@@ -9,7 +9,7 @@ Estado documentado: 19 de octubre de 2026. La versión publicada corresponde a l
 - React 18 + Vite 6
 - ES modules, sin framework CSS (CSS custom properties + inline styles)
 - Tipografías: fuentes del sistema (sin Google Fonts)
-- Analytics: no instalado; se utiliza Google Search Console fuera de la web para SEO
+- Audiencia: medidor propio opcional sin cookies; Google Search Console se utiliza aparte para SEO.
 - Formulario: POST directo desde el navegador al webhook autoalojado de n8n
 - Deploy: Easypanel (auto-deploy desde GitHub) + alternativa Nginx en VPS
 
@@ -62,12 +62,18 @@ Google Search Console: la propiedad de dominio `guillers.es` está verificada, e
 ## Privacidad y proveedores
 
 - El formulario envía los datos al webhook autoalojado de n8n. La ubicación del servidor, las copias de seguridad, la retención de ejecuciones y los accesos deben mantenerse documentados.
-- Google Analytics se eliminó de la web. No se solicita el script de Google ni se recogen métricas de comportamiento dentro de la página.
+- Google Analytics se eliminó de la web. No se solicita ningún script de Google ni se transfieren datos a proveedores de analítica.
 - Google Fonts se eliminó para evitar una conexión de terceros antes de una decisión del visitante.
 - WhatsApp/Meta, correo, hosting y cualquier proveedor de IA pueden implicar transferencias internacionales. Antes de usarlos con datos personales hay que registrar país de tratamiento, encargado/subencargados, contrato y mecanismo de transferencia.
 - No se debe publicar aquí ningún token, contraseña ni secreto de autenticación del webhook. El navegador envía la solicitud sin una credencial Basic; la protección contra abuso y la configuración de acceso del webhook se gestionan en n8n y en la infraestructura.
 
-No se envían eventos de analítica desde la web.
+## Estadísticas de audiencia
+
+La portada puede medir cargas visibles, secciones visibles durante al menos 700 ms en la zona central de la pantalla y clics en controles principales. Son recuentos agregados, no visitantes únicos ni recorridos individuales. No registra texto, formularios, URL de destino, IP, identificadores o cookies en la base de estadísticas. Los registros de acceso del alojamiento son independientes de estos contadores. Respeta GPC y DNT y muestra un aviso informativo no bloqueante mientras la medición está habilitada.
+
+En EasyPanel, monta un volumen **privado y persistente** y escribible por la app en `/data/audience`, con una sola réplica, y añade `ANALYTICS_DATA_DIR=/data/audience`. Usa `npm start`; en el dominio principal el origen por defecto es `https://guillers.es`. La alternativa Nginx estática no recopila estadísticas sin encaminar `/api/audience` al servicio Node del mismo dominio. Excluye esa ruta de los logs de acceso rutinarios del proxy si están habilitados; no añadas registros de peticiones ni de cuerpos al medidor.
+
+Sin la variable de entorno, el sitio funciona con la medición desactivada y no muestra el aviso. No montes los datos dentro de `dist`. Se conservan solo contadores diarios de los últimos 90 días y no hay un endpoint público de lectura. Desde el terminal del servicio: `npm run stats -- 30` (últimos 30 días completos, hora de Andorra). La métrica de visitas cuenta cargas visibles; una persona puede entrar más de una vez. Las secciones se cuentan como máximo una vez por carga. Una pregunta de FAQ y la entrega satisfactoria del formulario no son lo mismo que un clic: el registro mide clics, no conversiones ni lectura efectiva.
 
 ## Deploy
 

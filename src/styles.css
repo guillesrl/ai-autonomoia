@@ -121,3 +121,36 @@ nav a[href="#como-funciona"] { display: none; }
 
 @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+.audience-notice {
+  position: fixed;
+  z-index: 201;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(340px, calc(100vw - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 11px 11px 14px;
+  background: var(--bg-surface, white);
+  color: var(--fg-primary, #172439);
+  border: 1px solid var(--border-default, #ccd3da);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #0d1c3420;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.audience-notice p { margin: 0; }
+.audience-notice a { text-decoration: underline; color: var(--fg-accent, #19457a); }
+.audience-notice button {
+  min-width: 32px; min-height: 32px;
+  align-self: center;
+  border: 0; border-radius: 6px;
+  background: var(--bg-elevated, #edf1f6);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 21px;
+  line-height: 1;
+}
+body:has(.audience-notice) { --audience-whatsapp-bottom: 125px; }

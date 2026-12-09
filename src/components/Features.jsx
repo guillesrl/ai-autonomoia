@@ -46,7 +46,7 @@ export function Features() {
   ];
 
   return (
-    <section style={{ paddingBlock: 'var(--space-24)', paddingInline: 'var(--container-pad)', background: 'var(--bg-page)' }}>
+    <section data-audience-section="servicios" style={{ paddingBlock: 'var(--space-24)', paddingInline: 'var(--container-pad)', background: 'var(--bg-page)' }}>
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
         <div style={{ maxWidth: 640, marginBottom: 64 }}>
           <Kicker>Soluciones por sector</Kicker>
@@ -218,7 +218,7 @@ export function HowItWorks() {
   ];
 
   return (
-    <section id="como-funciona" style={{ paddingBlock: 'var(--space-24)', paddingInline: 'var(--container-pad)', background: 'var(--bg-elevated)' }}>
+    <section id="como-funciona" data-audience-section="como-funciona" style={{ paddingBlock: 'var(--space-24)', paddingInline: 'var(--container-pad)', background: 'var(--bg-elevated)' }}>
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
         <div style={{ maxWidth: 640, marginBottom: 64 }}>
           <Kicker>Cómo trabajamos</Kicker>

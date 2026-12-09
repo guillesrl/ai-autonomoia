@@ -36,7 +36,7 @@ function Layout({ title, updated, children }) {
 const Section = ({ title, children }) => <section style={{ padding: 0, marginBottom: 30 }}><h2>{title}</h2>{children}</section>;
 
 export function PrivacyPage() {
-  return <Layout title="Política de privacidad" updated="19 de octubre de 2026">
+  return <Layout title="Política de privacidad" updated="9 de diciembre de 2026">
     <p>En Autonomo IA tratamos los datos personales con responsabilidad y únicamente para atender tu solicitud, preparar una auditoría o propuesta y prestar nuestros servicios de automatización. Esta política se aplica al sitio <a href="https://guillers.es">guillers.es</a> y se interpreta conforme a la <strong>Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals</strong> del Principado de Andorra.</p>
     <Section title="1. Responsable del tratamiento">
       <p><strong>Responsable identificado como:</strong> Guillesrl<br /><strong>Nombre del servicio:</strong> Autonomo IA<br /><strong>Contacto:</strong> <a href="mailto:guillesrl@gmail.com">guillesrl@gmail.com</a><br /><strong>Teléfono:</strong> <a href="tel:+376615808">+376 615 808</a><br /><strong>Dirección postal:</strong> Les Canals 4, AD500 Andorra la Vella, Andorra</p>
@@ -74,9 +74,12 @@ export function PrivacyPage() {
       <p>Los datos enviados mediante el formulario se conservarán durante un máximo de 24 meses desde la última comunicación relacionada con la solicitud, salvo que exista una relación contractual, una obligación legal o una reclamación que justifique conservarlos durante más tiempo.</p>
       <p>Los datos necesarios para la relación contractual, facturación o defensa de derechos se conservarán durante los plazos legales aplicables. Los registros técnicos y de seguridad se conservarán durante un máximo de 12 meses, salvo que sea necesario conservarlos para investigar un incidente. Las comunicaciones de soporte y de herramientas de automatización se eliminarán o anonimizarán cuando dejen de ser necesarias y, como criterio general, en un plazo máximo de 12 meses desde la última interacción.</p>
     </Section>
-    <Section title="8. Cookies y tecnologías similares">
+    <div id="audiencia">
+    <Section title="8. Cookies y estadísticas de audiencia">
       <p>La web no utiliza Google Analytics, Google Fonts ni cookies publicitarias propias. Los enlaces a terceros, como WhatsApp, pueden establecer sus propias cookies cuando abandonas esta web y quedan sujetos a sus políticas.</p>
+      <p>Cuando están habilitadas, las estadísticas propias de la portada cuentan cargas visibles, secciones mostradas y clics en controles seleccionados. No usan cookies ni identificadores de visitante, no guardan direcciones IP en las estadísticas ni recogen el contenido del formulario. Solo se conservan totales diarios hasta 90 días en el alojamiento de la web, sin enviarlos a servicios de analítica externos. Se respetan las señales No rastrear y Control Global de Privacidad del navegador. El aviso es informativo.</p>
     </Section>
+    </div>
     <Section title="9. Tus derechos">
       <p>Puedes solicitar acceso, rectificación, supresión, oposición, limitación del tratamiento o portabilidad escribiendo a <a href="mailto:guillesrl@gmail.com">guillesrl@gmail.com</a>. También puedes retirar el consentimiento cuando el tratamiento se base en él. Podremos pedir información adicional únicamente cuando sea necesario para verificar tu identidad.</p>
       <p>Si consideras que el tratamiento no se ajusta a la normativa, puedes presentar una reclamación ante la <a href="https://www.apda.ad/" target="_blank" rel="noreferrer">Agència Andorrana de Protecció de Dades (APDA)</a>.</p>

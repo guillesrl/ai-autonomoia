@@ -7,12 +7,14 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "start": "serve -c serve.json -l ${PORT:-3000} dist"
+    "start": "node scripts/serve.mjs",
+    "stats": "node scripts/report-stats.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "serve": "^14.2.6"
+    "serve-handler": "6.1.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

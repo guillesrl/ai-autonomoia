@@ -9,7 +9,7 @@ export function Stats() {
   ];
 
   return (
-    <section style={{
+    <section data-audience-section="resultados" style={{
       paddingBlock: 'var(--space-20)', paddingInline: 'var(--container-pad)',
       background: 'var(--bg-inverted)', color: 'var(--fg-inverted)',
     }}>

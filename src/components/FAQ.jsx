@@ -17,7 +17,7 @@ export function FAQ() {
   ];
 
   return (
-    <section style={{
+    <section data-audience-section="preguntas" style={{
       paddingBlock: 'var(--space-24)',
       paddingInline: 'var(--container-pad)',
       background: 'var(--bg-page)',
@@ -42,7 +42,7 @@ export function FAQ() {
             <div key={i} style={{
               borderBottom: i < items.length - 1 ? '1px solid var(--border-subtle)' : 'none',
             }}>
-              <button
+              <button data-audience-click="pregunta-frecuente"
                 onClick={() => setOpen(open === i ? -1 : i)}
                 aria-expanded={open === i}
                 style={{

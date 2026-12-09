@@ -2,7 +2,7 @@ import React from 'react';
 
 export function Hero() {
   return (
-    <section id="inicio" className="hero-section" style={{
+    <section id="inicio" data-audience-section="inicio" className="hero-section" style={{
       position: 'relative',
       overflow: 'hidden',
       background: '#080F1C',
@@ -56,7 +56,7 @@ export function Hero() {
             </p>
 
             <div className="hero-ctas" style={{ display: 'flex', gap: 12, alignItems: 'stretch', flexWrap: 'wrap' }}>
-              <a href="#contacto"
+              <a data-audience-click="hero-auditoria" href="#contacto"
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 8,
                   background: 'var(--action-primary)', color: 'var(--action-primary-text)',
@@ -69,7 +69,7 @@ export function Hero() {
                 Solicitar auditoría gratis
                 <span style={{ display: 'inline-block' }}>→</span>
               </a>
-              <a href="#como-funciona"
+              <a data-audience-click="hero-como" href="#como-funciona"
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
                   color: 'white', fontSize: 15, fontWeight: 600,
