@@ -12,6 +12,8 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         privacidad: resolve(import.meta.dirname, 'privacidad/index.html'),
+        pelu: resolve(import.meta.dirname, 'reservas-whatsapp-peluquerias/index.html'),
+        inmo: resolve(import.meta.dirname, 'asistente-whatsapp-inmobiliarias/index.html'),
         avisoLegal: resolve(import.meta.dirname, 'aviso-legal/index.html'),
       },
       output: {

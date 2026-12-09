@@ -1,4 +1,5 @@
 import React from 'react';
+import { IndustryLinks } from './ServicePages.jsx';
 import { AudienceNotice } from './AudienceNotice.jsx';
 import { Hero } from './components/Hero.jsx';
 import { Features, HowItWorks } from './components/Features.jsx';
@@ -103,6 +104,7 @@ export default function App() {
       <Navbar />
       <Hero />
       <Features />
+      <IndustryLinks />
       <HowItWorks />
       <Stats />
       <FAQ />

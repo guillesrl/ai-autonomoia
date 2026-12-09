@@ -12,7 +12,7 @@ function send(event) {
   }).catch(() => {});
 }
 
-export function AudienceNotice() {
+export function AudienceNotice({ page = null }) {
   const [enabled, setEnabled] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   useEffect(() => {
@@ -30,7 +30,7 @@ export function AudienceNotice() {
     const markVisit = () => {
       if (visitSent || document.visibilityState !== 'visible') return;
       visitSent = true;
-      send({ visit: true });
+      send({ visit: page ?? true });
     };
     const click = (e) => {
       if (!e.isTrusted || document.visibilityState !== 'visible') return;
@@ -75,7 +75,7 @@ export function AudienceNotice() {
       document.removeEventListener('visibilitychange', refresh);
       document.removeEventListener('click', click, true);
     };
-  }, [enabled]);
+  }, [enabled, page]);
 
   if (!enabled || dismissed) return null;
   return (

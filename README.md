@@ -59,6 +59,13 @@ VITE_N8N_WEBHOOK_URL=https://n8n.guillers.es/webhook/contacto-landing
 
 Google Search Console: la propiedad de dominio `guillers.es` está verificada, el sitemap fue aceptado y se detectaron tres URL (`/`, `/privacidad`, `/aviso-legal`). La página principal figura como indexada. La indexación de las otras páginas depende de Google; el sitemap aceptado no garantiza su indexación.
 
+### Páginas de soluciones
+
+- [Reservas por WhatsApp para peluquerías y estética](https://guillers.es/reservas-whatsapp-peluquerias)
+- [Asistente de WhatsApp para inmobiliarias](https://guillers.es/asistente-whatsapp-inmobiliarias)
+
+Ambas se prerenderizan y están enlazadas desde la portada y listadas en el sitemap. Los contadores pueden distinguirlas mediante etiquetas fijas de página, sin recoger URL ni cadenas de consulta.
+
 ## Privacidad y proveedores
 
 - El formulario envía los datos al webhook autoalojado de n8n. La ubicación del servidor, las copias de seguridad, la retención de ejecuciones y los accesos deben mantenerse documentados.
@@ -69,7 +76,7 @@ Google Search Console: la propiedad de dominio `guillers.es` está verificada, e
 
 ## Estadísticas de audiencia
 
-La portada puede medir cargas visibles, secciones visibles durante al menos 700 ms en la zona central de la pantalla y clics en controles principales. Son recuentos agregados, no visitantes únicos ni recorridos individuales. No registra texto, formularios, URL de destino, IP, identificadores o cookies en la base de estadísticas. Los registros de acceso del alojamiento son independientes de estos contadores. Respeta GPC y DNT y muestra un aviso informativo no bloqueante mientras la medición está habilitada.
+La portada y las páginas de soluciones pueden medir cargas visibles, secciones visibles durante al menos 700 ms en la zona central de la pantalla y clics en controles principales. Son recuentos agregados, no visitantes únicos ni recorridos individuales. No registra texto, formularios, URL de destino, IP, identificadores o cookies en la base de estadísticas. Los registros de acceso del alojamiento son independientes de estos contadores. Respeta GPC y DNT y muestra un aviso informativo no bloqueante mientras la medición está habilitada.
 
 En EasyPanel, monta un volumen **privado y persistente** y escribible por la app en `/data/audience`, con una sola réplica, y añade `ANALYTICS_DATA_DIR=/data/audience`. Usa `npm start`; en el dominio principal el origen por defecto es `https://guillers.es`. La alternativa Nginx estática no recopila estadísticas sin encaminar `/api/audience` al servicio Node del mismo dominio. Excluye esa ruta de los logs de acceso rutinarios del proxy si están habilitados; no añadas registros de peticiones ni de cuerpos al medidor.
 

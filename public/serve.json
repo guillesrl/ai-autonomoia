@@ -1,6 +1,20 @@
 {
   "rewrites": [
-    { "source": "/privacidad", "destination": "/privacidad/index.html" },
-    { "source": "/aviso-legal", "destination": "/aviso-legal/index.html" }
+    {
+      "source": "/privacidad",
+      "destination": "/privacidad/index.html"
+    },
+    {
+      "source": "/aviso-legal",
+      "destination": "/aviso-legal/index.html"
+    },
+    {
+      "source": "/reservas-whatsapp-peluquerias",
+      "destination": "/reservas-whatsapp-peluquerias/index.html"
+    },
+    {
+      "source": "/asistente-whatsapp-inmobiliarias",
+      "destination": "/asistente-whatsapp-inmobiliarias/index.html"
+    }
   ]
 }

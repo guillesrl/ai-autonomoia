@@ -5,6 +5,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const pages = [
+  ['reservas-whatsapp-peluquerias/index.html', '/src/ServicePages.jsx', 'PeluPage'],
+  ['asistente-whatsapp-inmobiliarias/index.html', '/src/ServicePages.jsx', 'InmoPage'],
   ['index.html', '/src/App.jsx', 'default'],
   ['privacidad/index.html', '/src/legal.jsx', 'PrivacyPage'],
   ['aviso-legal/index.html', '/src/legal.jsx', 'LegalNoticePage'],

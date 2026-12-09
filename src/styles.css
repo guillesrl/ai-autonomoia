@@ -154,3 +154,39 @@ nav a[href="#como-funciona"] { display: none; }
   line-height: 1;
 }
 body:has(.audience-notice) { --audience-whatsapp-bottom: 125px; }
+
+/* Páginas de soluciones */
+.sector-wrap { max-width: var(--container-max); margin: 0 auto; padding-inline: var(--container-pad); }
+.sector-block { padding-block: clamp(25px, 5vw, 58px); }
+.sector-block h2 { margin-bottom: 16px; color: var(--fg-primary); font-size: clamp(26px, 4vw, 38px); line-height: 1.12; letter-spacing: -.035em; }
+.sector-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.sector-card { display: grid; gap: 8px; padding: 22px; border: 1px solid var(--border-default); border-radius: 16px; background: var(--bg-surface); color: var(--fg-secondary); text-decoration: none; }
+a.sector-card:hover { border-color: var(--fg-accent); }
+.sector-card strong, .sector-card h3 { color: var(--fg-primary); font-size: 1.16rem; line-height: 1.25; }
+.sector-card strong span, .sector-demo a { color: var(--fg-accent); }
+.sector-kicker { color: var(--fg-accent); font-weight: 700; font-size: .83rem; letter-spacing: .07em; text-transform: uppercase; }
+.sector-header { background: var(--bg-inverted); border-bottom: 1px solid rgb(255 255 255 / .15); }
+.sector-header .sector-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 65px; }
+.sector-header a { text-decoration: none; }
+.sector-hero { padding: clamp(44px, 8vw, 104px) 0; background: radial-gradient(ellipse at 95% 0%, #152d52, var(--bg-inverted) 74%); color: var(--color-slate-300); }
+.sector-hero .sector-kicker { color: var(--color-blue-200); }
+.sector-hero h1 { max-width: 860px; margin: 10px 0 16px; color: white; font-size: clamp(33px, 6.4vw, 66px); letter-spacing: -.048em; line-height: 1.04; overflow-wrap: anywhere; }
+.sector-hero p:not(.sector-kicker) { max-width: 62ch; font-size: clamp(17px, 2vw, 21px); }
+.sector-button { display: inline-flex; justify-content: center; align-items: center; padding: 10px 15px; border: 1px solid transparent; border-radius: 9px; background: var(--action-primary); color: var(--action-primary-text); font-weight: 650; text-decoration: none; text-align: center; }
+.sector-button:hover { background: var(--action-primary-hover); }
+.sector-button.sector-outline { margin-top: 22px; background: transparent; border-color: var(--color-blue-200); }
+.sector-button.sector-outline:hover { background: #20365a; }
+.sector-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+.sector-example { align-items: center; gap: clamp(18px, 4vw, 42px); }
+.sector-example h2 { margin-top: 8px; }
+.sector-demo { margin-top: 14px; }
+.sector-chat { padding: clamp(12px, 3vw, 20px); border-radius: 16px; background: var(--color-blue-50); list-style: none; display: grid; gap: 10px; }
+.sector-chat li { justify-self: start; max-width: 88%; padding: 10px 13px; border-radius: 12px; background: var(--bg-surface); }
+.sector-chat .sector-chat-reply { justify-self: end; background: #d7eee6; color: #234e45; }
+.sector-chat strong { display: block; font-size: .8rem; margin-bottom: 3px; }
+.sector-contact { padding: clamp(20px, 5vw, 38px); justify-items: start; }
+.sector-contact h2 { margin: 0; }
+.sector-contact p { max-width: 70ch; margin-bottom: 10px; }
+.sector-footer { display: flex; flex-wrap: wrap; gap: 12px 22px; padding-block: 22px 96px; border-top: 1px solid var(--border-default); }
+.sector-card:focus-visible, .sector-button:focus-visible, .sector-footer a:focus-visible { outline: 3px solid var(--color-blue-300); outline-offset: 4px; }
+@media(max-width: 730px) { .sector-grid, .sector-steps { grid-template-columns: 1fr; } }
