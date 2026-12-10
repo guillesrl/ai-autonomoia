@@ -41,7 +41,7 @@ function Navbar() {
           onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
           onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}
         >Tips de IA</a>
-        <a href="https://porfolio.guillers.es/" data-audience-click="nav-portfolio" className="nav-portfolio-link"
+        <a href="https://portfolio.guillers.es/" data-audience-click="nav-portfolio" className="nav-portfolio-link"
           style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', whiteSpace: 'nowrap' }}
           onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
           onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}>Portfolio</a>
