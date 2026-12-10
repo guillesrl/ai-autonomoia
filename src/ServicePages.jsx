@@ -113,6 +113,7 @@ function ServicePage({ id }) {
             <p className="sector-kicker">Conversación de ejemplo</p>
             <h2>Así se vería en WhatsApp</h2>
             <p>Mensajes ilustrativos. Las respuestas y los horarios se adaptan a tu negocio.</p>
+            {id === 'inmo' && <p className="sector-demo"><a href="https://inmo.guillers.es/" data-audience-click="inmo-demo">Ver demo inmobiliaria →</a></p>}
             {id === 'pelu' && <p className="sector-demo"><a href="https://guillesrl.github.io/peluqueria-premium/" data-audience-click="pelu-demo">Probar la demo de reserva →</a><br />Muestra el recorrido con horarios de ejemplo. No envía mensajes ni crea citas.</p>}
           </div>
           <ol className="sector-chat" aria-label="Ejemplo de mensajes">
