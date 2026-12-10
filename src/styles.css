@@ -91,7 +91,12 @@ section { padding-inline: 20px; }
 [data-grid-2] { grid-template-columns: 1fr !important; }
 nav { padding: 12px 20px !important; }
 nav a[href="#como-funciona"] { display: none; }
-.nav-blog-link { display: none; }
+.home-nav-links { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }
+@media (max-width: 500px) {
+  .home-nav { flex-wrap: wrap; gap: 8px; }
+  .home-nav-links { flex-basis: 100%; justify-content: space-between; }
+  .home-nav-links a[href="#contacto"] { font-size: 13px !important; padding: 6px 10px !important; }
+}
 
 @media (min-width: 640px) {
   :root { --container-pad: 28px; --space-20: 72px; --space-24: 80px; }
@@ -102,7 +107,6 @@ nav a[href="#como-funciona"] { display: none; }
   section { padding-inline: 28px; }
   nav { padding: 14px 28px !important; }
   nav a[href="#como-funciona"] { display: inline !important; }
-  .nav-blog-link { display: inline !important; }
 }
 
 @media (min-width: 960px) {

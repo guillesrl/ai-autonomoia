@@ -19,7 +19,7 @@ function Navbar() {
   const linkColor = scrolled ? 'var(--fg-secondary)' : 'rgba(255,255,255,0.72)';
   const linkHover = scrolled ? 'var(--fg-primary)' : 'white';
   return (
-    <nav style={{
+    <nav className="home-nav" style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       padding: '16px 32px',
@@ -30,7 +30,7 @@ function Navbar() {
       transition: 'all 300ms var(--ease-out)',
     }}>
       <Logo inverted={!scrolled} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+      <div className="home-nav-links">
         <a data-audience-click="nav-como" href="#como-funciona" style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', transition: 'color 150ms' }}
           onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
           onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}>Cómo funciona</a>
@@ -41,6 +41,10 @@ function Navbar() {
           onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
           onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}
         >Tips de IA</a>
+        <a href="https://porfolio.guillers.es/" data-audience-click="nav-portfolio" className="nav-portfolio-link"
+          style={{ fontSize: 14, fontWeight: 500, color: linkColor, textDecoration: 'none', whiteSpace: 'nowrap' }}
+          onMouseEnter={e => { e.currentTarget.style.color = linkHover; }}
+          onMouseLeave={e => { e.currentTarget.style.color = linkColor; }}>Portfolio</a>
         <a data-audience-click="nav-auditoria" href="#contacto" style={{
           background: 'var(--action-primary)', color: 'var(--action-primary-text)',
           fontSize: 14, fontWeight: 600, padding: '9px 18px', borderRadius: 8,
