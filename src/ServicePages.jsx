@@ -15,7 +15,7 @@ const services = {
       ],
       [
         "Comprueba los huecos de la agenda",
-        "Propone horas libres y vuelve a comprobar la disponibilidad antes de confirmar la cita."
+        "Consulta la agenda del salón y la duración del servicio. Si no hay hueco a la hora pedida, ofrece los más cercanos y vuelve a comprobar antes de confirmar."
       ],
       [
         "Confirma la cita y envía un recordatorio",
@@ -23,10 +23,10 @@ const services = {
       ]
     ],
     [
-      "Hola, ¿tienen hora para corte y peinado el viernes por la tarde?",
-      "Hay hueco a las 16:30 y a las 18:00. ¿Cuál te va mejor?",
-      "A las 18:00.",
-      "Perfecto. ¿A qué nombre reservo la cita?"
+      "Hola, ¿hay hueco para corte y peinado el viernes a las 17:00?",
+      "He mirado la agenda: a las 17:00 no hay hueco para corte y peinado. Puedo ofrecerte las 18:30 del viernes o las 10:00 del sábado.",
+      "El viernes a las 18:30. Soy Lucía.",
+      "Acabo de comprobar que sigue libre. Lucía, tu cita de corte y peinado queda confirmada para el viernes a las 18:30."
     ],
     "Revisamos qué servicios se pueden reservar, con qué agenda trabajas y qué consultas prefieres atender tú. Probamos el recorrido antes de activarlo."
   ],
@@ -46,14 +46,14 @@ const services = {
       ],
       [
         "Coordina una visita",
-        "Con una agenda conectada puede ofrecer huecos. Si un agente debe autorizar la visita, recoge la preferencia y deja la confirmación en manos del equipo."
+        "Comprueba la agenda de visitas si está conectada y propone otro horario si el solicitado no está libre. Si la visita requiere aprobación, pasa la solicitud al equipo sin darla por confirmada."
       ]
     ],
     [
-      "¿Sigue disponible el piso de la referencia A-204? ¿Puedo verlo el jueves?",
-      "Según la ficha sigue disponible. ¿Te viene mejor por la mañana o por la tarde?",
-      "Por la tarde, a partir de las cinco.",
-      "Anoto tu preferencia para el jueves a partir de las 17:00. El equipo te confirmará la visita."
+      "¿Sigue disponible el piso A-204? ¿Puedo verlo el jueves a las 17:00?",
+      "La ficha indica que sigue disponible. He mirado la agenda de visitas: el jueves a las 17:00 no hay hueco, pero puedo proponerte el viernes a las 17:30.",
+      "El viernes a las 17:30 me viene bien.",
+      "Paso tu solicitud al equipo. La visita queda pendiente hasta que te la confirmen."
     ],
     "Revisamos de dónde salen las fichas, cómo repartes las consultas y quién confirma las visitas. Las integraciones con catálogo, agenda o CRM dependen de las herramientas que uses."
   ]
@@ -112,7 +112,9 @@ function ServicePage({ id }) {
           <div>
             <p className="sector-kicker">Conversación de ejemplo</p>
             <h2>Así se vería en WhatsApp</h2>
-            <p>Mensajes ilustrativos. Las respuestas y los horarios se adaptan a tu negocio.</p>
+            <p>{id === 'pelu'
+              ? 'Ejemplo con la agenda del salón conectada: el asistente ofrece otro hueco y vuelve a comprobarlo antes de reservar.'
+              : 'Ejemplo con la ficha del inmueble y la agenda conectadas: el asistente propone otro horario y el equipo confirma la visita.'}</p>
             {id === 'inmo' && <p className="sector-demo"><a href="https://inmo.guillers.es/" data-audience-click="inmo-demo">Ver demo inmobiliaria →</a></p>}
             {id === 'pelu' && <p className="sector-demo"><a href="https://guillesrl.github.io/peluqueria-premium/" data-audience-click="pelu-demo">Probar la demo de reserva →</a><br />Muestra el recorrido con horarios de ejemplo. No envía mensajes ni crea citas.</p>}
           </div>

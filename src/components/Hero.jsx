@@ -51,8 +51,8 @@ export function Hero() {
               color: 'rgba(255,255,255,0.65)',
               lineHeight: 1.55, marginBottom: 32, maxWidth: 480,
             }}>
-              Automatizamos la atención de tu negocio para responder, calificar y
-              agendar citas 24/7 mientras tú te enfocas en crecer.
+              Creamos asistentes de WhatsApp para que pequeños negocios respondan consultas,
+              reserven citas y coordinen visitas.
             </p>
 
             <div className="hero-ctas" style={{ display: 'flex', gap: 12, alignItems: 'stretch', flexWrap: 'wrap' }}>
