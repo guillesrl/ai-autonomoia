@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFileSync, realpathSync } from 'node:fs';
 import { resolve, relative, isAbsolute } from 'node:path';
 import handler from 'serve-handler';
+import { declaredAiAgent } from '../lib/ai-traffic.mjs';
 import { openStore, validEvent } from '../lib/stats.mjs';
 
 const dist = realpathSync('dist');
@@ -9,6 +10,7 @@ const config = { ...JSON.parse(readFileSync('dist/serve.json', 'utf8')), public:
 const origin = process.env.ANALYTICS_ORIGIN || 'https://guillers.es';
 const port = Number(process.env.PORT || 3000);
 const route = '/api/audience';
+const measuredPages = new Set(['/', '/reservas-whatsapp-peluquerias', '/asistente-whatsapp-inmobiliarias']);
 let record;
 if (process.env.ANALYTICS_DATA_DIR) {
   const requested = resolve(process.env.ANALYTICS_DATA_DIR);
@@ -28,14 +30,23 @@ const reply = (res, status, value = '') => {
 };
 const server = createServer(async (req, res) => {
   const path = (req.url || '').split('?')[0];
+  const optedOut = req.headers['sec-gpc'] === '1' || req.headers.dnt === '1';
+  const agent = declaredAiAgent(req.headers['user-agent']);
   if (path !== route) {
+    if (record && !optedOut && agent && req.method === 'GET' &&
+        measuredPages.has(path.replace(/\/$/, '') || '/')) {
+      res.once('finish', () => {
+        if (res.statusCode !== 200) return;
+        try { record({ aiAgent: agent }); }
+        catch { console.warn('No se pudo sumar una solicitud de IA.'); }
+      });
+    }
     try { return await handler(req, res, config); }
     catch { if (!res.headersSent) res.writeHead(500); return res.end(); }
   }
-  const optedOut = req.headers['sec-gpc'] === '1' || req.headers.dnt === '1';
-  if (req.method === 'GET') return reply(res, 200, JSON.stringify({ enabled: !!record && !optedOut }));
+  if (req.method === 'GET') return reply(res, 200, JSON.stringify({ enabled: !!record && !optedOut && !agent }));
   if (req.method !== 'POST') return reply(res, 405);
-  if (!record || optedOut) { req.resume(); return reply(res, 204); }
+  if (!record || optedOut || agent) { req.resume(); return reply(res, 204); }
   if (req.headers.origin !== origin || req.headers['sec-fetch-site'] === 'cross-site') {
     req.resume();
     return reply(res, 403);

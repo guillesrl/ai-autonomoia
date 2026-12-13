@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { aiReferral } from '../lib/ai-traffic.mjs';
 
 const endpoint = '/api/audience';
 const privacy = { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' };
@@ -58,6 +59,8 @@ export function AudienceNotice({ page = null }) {
       if (visitSent || document.visibilityState !== 'visible') return;
       visitSent = true;
       send({ visit: page ?? true });
+      const source = aiReferral(document.referrer, window.location.href);
+      if (source) send({ aiReferral: source });
     };
     const click = (e) => {
       if (!e.isTrusted || document.visibilityState !== 'visible') return;
