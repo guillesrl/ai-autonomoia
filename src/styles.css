@@ -157,7 +157,16 @@ nav a[href="#como-funciona"] { display: none; }
   font-size: 21px;
   line-height: 1;
 }
-body:has(.audience-notice) { --audience-whatsapp-bottom: 125px; }
+.audience-notice .audience-month-button {
+  display: block;
+  margin-top: 5px;
+  padding: 0 5px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: underline;
+}
+.audience-notice .audience-month-status { margin-top: 5px; }
+body:has(.audience-notice) { --audience-whatsapp-bottom: 170px; }
 
 /* Páginas de soluciones */
 .sector-wrap { max-width: var(--container-max); margin: 0 auto; padding-inline: var(--container-pad); }

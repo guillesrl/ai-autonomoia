@@ -77,7 +77,8 @@ export function PrivacyPage() {
     <div id="audiencia">
     <Section title="8. Cookies y estadísticas de audiencia">
       <p>La web no utiliza Google Analytics, Google Fonts ni cookies publicitarias propias. Los enlaces a terceros, como WhatsApp, pueden establecer sus propias cookies cuando abandonas esta web y quedan sujetos a sus políticas.</p>
-      <p>Cuando están habilitadas, las estadísticas propias de la portada y las páginas de soluciones cuentan cargas visibles, secciones mostradas y clics en controles seleccionados. No usan cookies ni identificadores de visitante, no guardan direcciones IP en las estadísticas ni recogen el contenido del formulario. Solo se conservan totales diarios hasta 90 días en el alojamiento de la web, sin enviarlos a servicios de analítica externos. Se respetan las señales No rastrear y Control Global de Privacidad del navegador. El aviso es informativo.</p>
+      <p>Cuando están habilitadas, las estadísticas propias de la portada y las páginas de soluciones cuentan cargas visibles, secciones mostradas y clics en controles seleccionados. No usan cookies ni identificadores de visitante, no guardan direcciones IP en las estadísticas ni recogen el contenido del formulario. Solo se conservan totales diarios hasta 90 días en el alojamiento de la web, sin enviarlos a servicios de analítica externos. Se respetan las señales No rastrear y Control Global de Privacidad del navegador.</p>
+      <p>Si elegís «Contar este navegador este mes», guardamos el mes en curso en el almacenamiento de este navegador para no contarlo dos veces. No se envían identificadores al servidor: solo se suma uno a un total. La elección no se renueva automáticamente el mes siguiente. Podés borrar la marca en los ajustes de datos del sitio de tu navegador.</p>
     </Section>
     </div>
     <Section title="9. Tus derechos">

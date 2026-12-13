@@ -4,6 +4,32 @@ const endpoint = '/api/audience';
 const privacy = { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' };
 const observed = new Set();
 let visitSent = false;
+const monthFormat = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Andorra', year: 'numeric', month: '2-digit',
+});
+const monthlyKey = 'guillers-audiencia-mes';
+const monthNow = () => monthFormat.format(new Date());
+
+function countBrowserThisMonth(setCounted) {
+  const month = monthNow();
+  const record = () => {
+    try {
+      if (window.localStorage.getItem(monthlyKey) !== month) {
+        // Only the calendar month stays on this device; never a visitor ID.
+        window.localStorage.setItem(monthlyKey, month);
+        send({ monthlyBrowser: true });
+      }
+      setCounted(true);
+    } catch {
+      // Storage disabled: do not count a browser that we cannot deduplicate.
+    }
+  };
+  if (navigator.locks?.request) {
+    navigator.locks.request(monthlyKey, record).catch(() => {});
+  } else {
+    record();
+  }
+}
 
 function send(event) {
   fetch(endpoint, {
@@ -15,6 +41,7 @@ function send(event) {
 export function AudienceNotice({ page = null }) {
   const [enabled, setEnabled] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [counted, setCounted] = useState(false);
   useEffect(() => {
     if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     const ctl = new AbortController();
@@ -77,10 +104,22 @@ export function AudienceNotice({ page = null }) {
     };
   }, [enabled, page]);
 
+  useEffect(() => {
+    if (!enabled) return;
+    try { setCounted(window.localStorage.getItem(monthlyKey) === monthNow()); } catch {}
+  }, [enabled]);
+
   if (!enabled || dismissed) return null;
   return (
     <aside className="audience-notice" aria-label="Estadísticas de la web">
-      <p>Medimos visitas, secciones vistas y clics en conjunto para mejorar la web. Sin cookies. <a href="/privacidad#audiencia">Más información</a></p>
+      <div>
+        <p>Medimos visitas, secciones vistas y clics en conjunto. Sin cookies. <a href="/privacidad#audiencia">Más información</a></p>
+        {counted ? <p className="audience-month-status" role="status">Navegador contado este mes.</p> : (
+          <button type="button" className="audience-month-button" onClick={() => countBrowserThisMonth(setCounted)}>
+            Contar este navegador este mes
+          </button>
+        )}
+      </div>
       <button type="button" aria-label="Cerrar aviso de estadísticas" onClick={() => setDismissed(true)}>×</button>
     </aside>
   );
